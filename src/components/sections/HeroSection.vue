@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { Github } from 'lucide-vue-next';
-import avatarImg from '@/src/assets/avator.jpg';
+import avatarImg from '../../assets/avator.webp';
+import heroCodeImg from '../../assets/hero-code.webp';
+import heroHardwareImg from '../../assets/hero-hardware.webp';
 
 const emit = defineEmits<{
   (e: 'navigate', id: string): void;
@@ -20,7 +22,7 @@ const emit = defineEmits<{
           前端开发 & AI探索者
         </span>
         <h1
-          class="text-6xl md:text-[90px] lg:text-[110px] leading-[0.85] font-serif font-bold italic mb-6 text-transparent bg-clip-text bg-gradient-to-r from-orange-200 to-orange-400"
+          class="text-5xl sm:text-6xl md:text-[90px] lg:text-[110px] leading-[0.85] font-serif font-bold italic mb-6 text-transparent bg-clip-text bg-gradient-to-r from-orange-200 to-orange-400"
         >
           个人<br />开发者
         </h1>
@@ -65,27 +67,39 @@ const emit = defineEmits<{
               :src="avatarImg"
               alt="个人开发者头像"
               class="w-full h-full object-cover opacity-90 transition-all duration-700 hover:scale-105"
+              width="600"
+              height="800"
+              loading="eager"
+              fetchpriority="high"
               decoding="async"
             />
           </div>
 
           <div
-            class="absolute -bottom-8 -left-12 w-40 h-40 rounded-2xl overflow-hidden glass-panel border border-white/10 z-10 md:z-20 pointer-events-none md:pointer-events-auto transform -rotate-6 transition-all duration-500 hover:rotate-0 hover:scale-110 shadow-xl"
+            class="absolute -bottom-6 -left-4 w-28 h-28 sm:-bottom-8 sm:-left-12 sm:w-40 sm:h-40 rounded-2xl overflow-hidden glass-panel border border-white/10 z-10 md:z-20 pointer-events-none md:pointer-events-auto transform -rotate-6 transition-all duration-500 hover:rotate-0 hover:scale-110 shadow-xl"
           >
             <img
-              src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=400&auto=format&fit=crop"
+              :src="heroCodeImg"
               alt="Code"
               class="w-full h-full object-cover opacity-80"
+              width="320"
+              height="320"
+              loading="lazy"
+              decoding="async"
             />
           </div>
 
           <div
-            class="absolute -top-6 -right-8 w-32 h-32 rounded-full overflow-hidden glass-panel border border-white/10 z-10 md:z-20 pointer-events-none md:pointer-events-auto transform rotate-12 transition-all duration-500 hover:rotate-0 hover:scale-110 shadow-xl"
+            class="absolute -top-4 -right-3 w-24 h-24 sm:-top-6 sm:-right-8 sm:w-32 sm:h-32 rounded-full overflow-hidden glass-panel border border-white/10 z-10 md:z-20 pointer-events-none md:pointer-events-auto transform rotate-12 transition-all duration-500 hover:rotate-0 hover:scale-110 shadow-xl"
           >
             <img
-              src="https://images.unsplash.com/photo-1627398246734-d8db5b8eb580?q=80&w=400&auto=format&fit=crop"
+              :src="heroHardwareImg"
               alt="Hardware"
               class="w-full h-full object-cover opacity-80"
+              width="256"
+              height="256"
+              loading="lazy"
+              decoding="async"
             />
           </div>
         </div>

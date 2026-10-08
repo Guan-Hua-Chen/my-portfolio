@@ -1,6 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import Home from '../views/home/index.vue';
-import Snake from '../views/snake/index.vue';
 
 const router = createRouter({
   history: createWebHistory('/my-portfolio/'),
@@ -11,9 +10,9 @@ const router = createRouter({
       component: Home
     },
     {
-      path: '/snake',
-      name: 'snake',
-      component: Snake
+      // 兜底：小游戏页面已下线，旧书签 / 未知路径统一回到首页
+      path: '/:pathMatch(.*)*',
+      redirect: '/'
     }
   ]
 });

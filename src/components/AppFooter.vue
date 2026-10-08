@@ -4,7 +4,7 @@ const currentYear = new Date().getFullYear();
 
 <template>
   <footer
-    class="h-16 border-t border-white/5 flex flex-col md:flex-row items-center justify-between px-6 md:px-12 text-[10px] font-mono uppercase opacity-30 tracking-widest z-10 relative mt-12 hover:opacity-100 transition-opacity duration-300"
+    class="min-h-16 py-4 gap-2 md:h-16 md:py-0 md:gap-0 border-t border-white/5 flex flex-col md:flex-row items-center justify-between px-6 md:px-12 text-[10px] font-mono uppercase opacity-30 tracking-widest z-10 relative mt-12 hover:opacity-100 transition-opacity duration-300"
   >
     <span>坐标中国，在数字地平线上</span>
     <span class="group cursor-pointer">

@@ -11,7 +11,7 @@ const DURATION_MS = 800;
 export function useClickRipple() {
   const ripples = ref<ClickRippleItem[]>([]);
   let idCounter = 0;
-  const timers = new Map<number, ReturnType<typeof setTimeout>>();
+  const timers = new Map<number, number>();
 
   const handleClick = (e: MouseEvent) => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

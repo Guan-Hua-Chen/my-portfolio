@@ -2,7 +2,6 @@
 import HeroSection from '../../components/sections/HeroSection.vue';
 import AboutSection from '../../components/sections/AboutSection.vue';
 import WorksSection from '../../components/sections/WorksSection.vue';
-import GamesSection from '../../components/sections/GamesSection.vue';
 import AppFooter from '../../components/AppFooter.vue';
 import { useScrollReveal } from '../../composables/useScrollReveal';
 
@@ -21,7 +20,6 @@ const scrollTo = (id: string) => {
     <HeroSection @navigate="scrollTo" />
     <AboutSection />
     <WorksSection />
-    <GamesSection />
     <AppFooter />
   </div>
 </template>

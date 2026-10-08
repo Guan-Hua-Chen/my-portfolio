@@ -11,6 +11,13 @@ body {
   color: #f4f1ea;
 }
 
+/* 横向溢出在根元素上裁掉，而不是在 main 上加 overflow-x-hidden：
+   后者会把 overflow-y 计算为 auto，使 main 变成滚动容器。clip 不创建滚动容器。 */
+html,
+body {
+  overflow-x: clip;
+}
+
 /* ----------------------------------------- */
 /* Custom Scrollbar                          */
 /* ----------------------------------------- */
@@ -36,6 +43,8 @@ html {
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 157, 92, 0.4) #0c0c0c;
   scroll-behavior: smooth;
+  /* 固定导航高 5rem，锚点跳转后标题不被压住 */
+  scroll-padding-top: 5rem;
   cursor: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24' fill='%23ff9d5c' stroke='%23ffffff' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z'/%3E%3C/svg%3E") 3 3, auto;
 }
 
@@ -95,6 +104,18 @@ button, a, .cursor-pointer, .tagcloud--item, .group {
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   padding: 10px;
+}
+
+/* 技能图标：devicon 字体已换成本地内联 SVG，尺寸对齐原来的 font-size: 3rem */
+.tagcloud-wrapper .tagcloud--item .skill-icon {
+  display: inline-flex;
+  line-height: 0;
+}
+
+.tagcloud-wrapper .tagcloud--item svg {
+  display: block;
+  width: 48px;
+  height: 48px;
 }
 
 .tagcloud-wrapper .tagcloud--item:hover {

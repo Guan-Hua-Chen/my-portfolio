@@ -36,7 +36,7 @@ const scrollTo = async (id: string) => {
     @navigate="scrollTo"
   />
 
-  <main class="relative text-[#f4f1ea] selection:bg-orange-500/30 overflow-x-hidden min-h-screen">
+  <main class="relative text-[#f4f1ea] selection:bg-orange-500/30 min-h-screen">
     <router-view></router-view>
   </main>
 </template>

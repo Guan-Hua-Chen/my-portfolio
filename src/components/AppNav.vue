@@ -1,127 +1,107 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue';
-import { Menu, X } from 'lucide-vue-next';
-import { navSections } from '../data/skills';
+import { onMounted, onUnmounted, ref } from 'vue';
+import { ArrowUpRight, Github, Menu, X } from 'lucide-vue-next';
+import sail from '../assets/sail.svg';
+import { navSections, profile } from '../data/skills';
+import { useScrollSpy } from '../composables/useScrollSpy';
 
-defineProps<{
-  activeSection: string;
-  showBackground: boolean;
-}>();
-
-const emit = defineEmits<{
-  (e: 'navigate', id: string): void;
-}>();
-
+const { activeSection, scrolled } = useScrollSpy(navSections.map(({ id }) => id));
 const menuOpen = ref(false);
-const toggleMenu = () => {
-  menuOpen.value = !menuOpen.value;
-};
+const trigger = ref<HTMLButtonElement>();
 
-const onNavigate = (id: string) => {
+function dismiss() {
+  if (!menuOpen.value) return;
   menuOpen.value = false;
-  emit('navigate', id);
-};
+  trigger.value?.focus();
+}
 
-const closeMenu = () => {
-  menuOpen.value = false;
-};
-
-/** 移动端下拉面板：Escape 关闭，回到桌面断点后自动收起 */
-const onKeydown = (e: KeyboardEvent) => {
-  if (e.key === 'Escape') closeMenu();
-};
-
-const onResize = () => {
-  if (window.innerWidth >= 768) closeMenu();
-};
+function closeOutside(event: Event) {
+  if (menuOpen.value && !trigger.value?.closest('header')?.contains(event.target as Node)) {
+    menuOpen.value = false;
+  }
+}
 
 onMounted(() => {
-  window.addEventListener('keydown', onKeydown);
-  window.addEventListener('resize', onResize);
+  document.addEventListener('pointerdown', closeOutside);
+  document.addEventListener('focusin', closeOutside);
 });
-
-onBeforeUnmount(() => {
-  window.removeEventListener('keydown', onKeydown);
-  window.removeEventListener('resize', onResize);
+onUnmounted(() => {
+  document.removeEventListener('pointerdown', closeOutside);
+  document.removeEventListener('focusin', closeOutside);
 });
 </script>
 
 <template>
-  <nav
-    class="fixed top-0 left-0 right-0 z-50 h-20 w-full flex items-center justify-between px-6 md:px-12 transition-all duration-500"
-    :class="
-      showBackground || menuOpen
-        ? 'bg-[#0c0c0c]/90 backdrop-blur-md border-b border-white/10 shadow-lg shadow-black/50'
-        : 'bg-transparent border-transparent'
-    "
-  >
-    <div
-      class="text-2xl font-serif italic tracking-tighter cursor-pointer hover:text-orange-300 transition-colors"
-      @click="onNavigate('home')"
-    >
-      Hgcheni.
-    </div>
-
-    <button
-      type="button"
-      class="md:hidden text-[#f4f1ea] uppercase text-xs tracking-widest cursor-pointer active:text-orange-400 transition-colors flex items-center gap-2"
-      :aria-expanded="menuOpen"
-      aria-controls="mobile-nav-panel"
-      @click="toggleMenu"
-    >
-      <Menu v-if="!menuOpen" class="w-4 h-4" aria-hidden="true" />
-      <X v-else class="w-4 h-4" aria-hidden="true" />
-      {{ menuOpen ? '关闭' : '菜单' }}
-    </button>
-
-    <div class="hidden md:flex gap-8 text-xs uppercase tracking-widest font-semibold opacity-60">
+  <header :class="{ solid: scrolled || menuOpen }" @keydown.esc="dismiss">
+    <div class="wrap bar">
+      <RouterLink class="brand" to="#home" @click="menuOpen = false">
+        <img :src="sail" alt="" width="38" height="38" />
+        {{ profile.alias }}
+      </RouterLink>
       <button
-        v-for="section in navSections"
-        :key="section.id"
-        @click="onNavigate(section.id)"
-        :class="{
-          'opacity-100 border-b border-orange-400': activeSection === section.id,
-        }"
-        class="hover:opacity-100 transition-all hover:-translate-y-0.5 pb-1"
+        ref="trigger"
+        class="menu"
+        aria-controls="navigation"
+        :aria-label="menuOpen ? '关闭导航' : '打开导航'"
+        :aria-expanded="menuOpen"
+        @click="menuOpen = !menuOpen"
       >
-        {{ section.label }}
+        <component :is="menuOpen ? X : Menu" :size="23" aria-hidden="true" />
       </button>
-    </div>
-
-    <Transition name="menu-drop">
-      <div
-        v-if="menuOpen"
-        id="mobile-nav-panel"
-        class="md:hidden absolute top-full inset-x-0 bg-[#0c0c0c]/95 backdrop-blur-md border-b border-white/10 shadow-lg shadow-black/50 flex flex-col py-2"
-      >
-        <button
+      <nav id="navigation" aria-label="主导航" :class="{ open: menuOpen }">
+        <RouterLink
           v-for="section in navSections"
           :key="section.id"
-          type="button"
-          @click="onNavigate(section.id)"
-          :class="
-            activeSection === section.id
-              ? 'text-orange-400 border-orange-400'
-              : 'text-[#f4f1ea] opacity-60'
-          "
-          class="text-left px-6 py-4 text-xs uppercase tracking-widest font-semibold border-l-2 border-transparent hover:opacity-100 hover:border-orange-400/60 transition-all"
+          :to="'#' + section.id"
+          custom
+          v-slot="{ href, navigate }"
         >
-          {{ section.label }}
-        </button>
-      </div>
-    </Transition>
-  </nav>
+          <a
+            :href="href"
+            :aria-current="activeSection === section.id ? 'location' : undefined"
+            @click="menuOpen = false; navigate($event)"
+          >{{ section.label }}</a>
+        </RouterLink>
+      </nav>
+      <a class="github" :href="profile.github" target="_blank" rel="noopener noreferrer" @click="menuOpen = false">
+        <Github :size="18" aria-hidden="true" /> GitHub <ArrowUpRight :size="15" aria-hidden="true" />
+      </a>
+    </div>
+  </header>
 </template>
 
 <style scoped>
-.menu-drop-enter-active,
-.menu-drop-leave-active {
-  transition: opacity 0.25s ease, transform 0.25s ease;
+header {
+  position: fixed; inset-inline: 0;
+  top: 0;
+  z-index: 5;
+  transition: background .25s, box-shadow .25s;
 }
+header.solid {
+  background: #fffffff5;
+  box-shadow: 0 1px 0 var(--line);
+}
+.bar, .brand, .github, nav { display: flex; align-items: center; }
+.bar { height: 76px; justify-content: space-between; }
+.brand { gap: 10px; font: 750 23px/1 Arial, sans-serif; letter-spacing: -.8px; }
 
-.menu-drop-enter-from,
-.menu-drop-leave-to {
-  opacity: 0;
-  transform: translateY(-8px);
+.github { background: #ffffff8c; font-size: 14px; font-weight: 600; gap: 8px; border: 1px solid var(--outline); padding: 9px 15px; border-radius: 100px; }
+.github:hover { background: var(--ink); color: white; }
+nav { gap: clamp(24px, 3.3vw, 52px); }
+nav a { position: relative; font-size: 15px; font-weight: 500; color: #374960; padding: 10px 0; }
+nav a:hover, nav a[aria-current] { color: var(--blue); }
+nav a[aria-current]::after {
+  content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 22px; height: 3px; background: var(--accent); border-radius: 3px;
+}
+.menu { display: none; }
+@media (max-width: 760px) {
+  .bar { height: 64px; }
+  .brand { font-size: 21px; gap: 8px; }
+  .brand img { width: 32px; height: 32px; }
+  .github { margin-left: auto; font-size: 13px; gap: 5px; padding: 7px 11px; }
+  .menu { order: 1; display: grid; place-items: center; margin: 0 -8px 0 6px; width: 42px; height: 42px; }
+  nav { display: none; position: absolute; inset: 100% 0 auto; padding: 14px 0 20px; background: white; box-shadow: 0 16px 18px #11395f12; }
+  nav.open { display: flex; flex-direction: column; gap: 6px; }
 }
 </style>

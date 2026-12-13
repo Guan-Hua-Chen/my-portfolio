@@ -1,46 +1,36 @@
 import { onMounted, onUnmounted, ref } from 'vue';
 
-interface UseScrollSpyOptions {
-  sectionIds: string[];
-  navOffsetThreshold?: number;
-  viewportRatio?: number;
-}
+export function useScrollSpy(sectionIds: string[]) {
+  const activeSection = ref(sectionIds[0]);
 
-export function useScrollSpy({
-  sectionIds,
-  navOffsetThreshold = 50,
-  viewportRatio = 0.4,
-}: UseScrollSpyOptions) {
-  const activeSection = ref(sectionIds[0] ?? '');
-  const showNavBackground = ref(false);
+  const scrolled = ref(false);
+  const reversedIds = [...sectionIds].reverse();
 
-  const handleScroll = () => {
-    showNavBackground.value = window.scrollY > navOffsetThreshold;
-    const probe = window.innerHeight * viewportRatio;
-
-    for (const id of sectionIds) {
-      const el = document.getElementById(id);
-      if (!el) continue;
-      const rect = el.getBoundingClientRect();
-      if (rect.top <= probe && rect.bottom >= probe) {
+  function update() {
+    scrolled.value = window.scrollY > 30;
+    const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    const threshold = window.innerHeight * 0.32;
+    for (const id of reversedIds) {
+      const section = document.getElementById(id);
+      if (section && (bottom || section.getBoundingClientRect().top <= threshold)) {
         activeSection.value = id;
-        break;
+        return;
       }
     }
-  };
+  }
 
   onMounted(() => {
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    document.addEventListener('toggle', update, true);
+    update();
   });
 
   onUnmounted(() => {
-    window.removeEventListener('scroll', handleScroll);
+    window.removeEventListener('scroll', update);
+    window.removeEventListener('resize', update);
+    document.removeEventListener('toggle', update, true);
   });
 
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  return { activeSection, showNavBackground, scrollTo };
+  return { activeSection, scrolled };
 }

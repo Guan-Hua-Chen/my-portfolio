@@ -1,25 +1,13 @@
 <script setup lang="ts">
 import HeroSection from '../../components/sections/HeroSection.vue';
-import AboutSection from '../../components/sections/AboutSection.vue';
+import ExperienceSection from '../../components/sections/ExperienceSection.vue';
 import WorksSection from '../../components/sections/WorksSection.vue';
-import AppFooter from '../../components/AppFooter.vue';
-import { useScrollReveal } from '../../composables/useScrollReveal';
-
-useScrollReveal();
-
-const scrollTo = (id: string) => {
-  const element = document.getElementById(id);
-  if (element) {
-    element.scrollIntoView({ behavior: 'smooth' });
-  }
-};
+import AboutSection from '../../components/sections/AboutSection.vue';
 </script>
 
 <template>
-  <div>
-    <HeroSection @navigate="scrollTo" />
-    <AboutSection />
-    <WorksSection />
-    <AppFooter />
-  </div>
+  <HeroSection />
+  <ExperienceSection />
+  <WorksSection />
+  <AboutSection />
 </template>

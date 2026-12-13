@@ -1,17 +1,17 @@
 <script setup lang="ts">
-defineProps<{
-  tags: string[];
-}>();
+defineProps<{ tags: string[] }>();
 </script>
 
 <template>
-  <div class="flex flex-wrap gap-2">
-    <span
-      v-for="tag in tags"
-      :key="tag"
-      class="px-3 py-1 bg-white/5 hover:bg-white/10 transition-colors rounded-full text-[11px] border border-white/10"
-    >
-      {{ tag }}
-    </span>
-  </div>
+  <ul class="tags" aria-label="技术栈">
+    <li v-for="tag in tags" :key="tag">{{ tag }}</li>
+  </ul>
 </template>
+
+<style scoped>
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+li {
+  padding: 5px 11px; border-radius: 7px; background: var(--tag-bg, #edf4ff);
+  color: var(--tag-color, #375980); font: 500 13px/1.35 Arial, sans-serif;
+}
+</style>

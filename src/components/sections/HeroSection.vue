@@ -1,114 +1,157 @@
 <script setup lang="ts">
-import { Github } from 'lucide-vue-next';
-import avatarImg from '../../assets/avator.webp';
-import heroCodeImg from '../../assets/hero-code.webp';
-import heroHardwareImg from '../../assets/hero-hardware.webp';
+import { ArrowDown, CirclePlay, GraduationCap } from 'lucide-vue-next';
+import avatar from '../../assets/avator.webp';
+import avatarSmall from '../../assets/avatar-small.webp';
+import coast from '../../assets/coast.webp';
+import coastSmall from '../../assets/coast-small.webp';
+import { education, profile } from '../../data/skills';
 
-const emit = defineEmits<{
-  (e: 'navigate', id: string): void;
-}>();
+function tilt(event: PointerEvent) {
+  if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const frame = event.currentTarget as HTMLElement;
+  const bounds = frame.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+  const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+  frame.style.setProperty('--pitch', -y * 14 + 'deg');
+  frame.style.setProperty('--yaw', x * 16 + 'deg');
+}
+
+function resetTilt(event: PointerEvent) {
+  const frame = event.currentTarget as HTMLElement;
+  frame.style.removeProperty('--pitch');
+  frame.style.removeProperty('--yaw');
+}
 </script>
 
 <template>
-  <section
-    id="home"
-    class="min-h-screen flex flex-col justify-center relative px-6 md:px-12 pt-20"
-  >
-    <div class="max-w-7xl mx-auto w-full flex flex-col md:flex-row gap-12 items-center">
-      <div class="shrink-0 md:flex-1 animate-fade-in-up md:text-left text-center z-10 w-full reveal-on-scroll">
-        <span
-          class="inline-block text-orange-400 font-semibold text-sm tracking-widest uppercase mb-4"
-        >
-          前端开发 & AI探索者
-        </span>
-        <h1
-          class="text-5xl sm:text-6xl md:text-[90px] lg:text-[110px] leading-[0.85] font-serif font-bold italic mb-6 text-transparent bg-clip-text bg-gradient-to-r from-orange-200 to-orange-400"
-        >
-          个人<br />开发者
-        </h1>
-        <p
-          class="max-w-md mx-auto md:mx-0 text-lg text-orange-100 opacity-60 leading-relaxed font-light mb-8"
-        >
-          在代码与创意的交汇处，编织无缝的全栈网页体验。
+  <section id="home" aria-labelledby="name">
+    <picture class="coast" aria-hidden="true">
+      <source media="(max-width: 1024px)" :srcset="coastSmall" />
+      <img :src="coast" alt="" width="1600" height="640" decoding="async" />
+    </picture>
+    <div class="wrap hero">
+      <div class="copy">
+        <p class="role">{{ profile.role }} <span lang="en">Full-Stack Developer</span></p>
+        <h1 id="name">你好，我是<span>{{ profile.name }}<svg viewBox="0 0 240 19" fill="none" aria-hidden="true">
+          <path d="M3 16 Q94 -3 237 7 Q180 5 93 15" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg></span></h1>
+        <p class="school">
+          <GraduationCap :size="22" aria-hidden="true" />
+          {{ education.school }} <span>·</span> {{ education.major }} <span>·</span> {{ education.end.slice(0, 4) }} 届
         </p>
-        <div class="flex items-center justify-center md:justify-start gap-6">
-          <button
-            @click="emit('navigate', 'works')"
-            class="px-8 py-4 bg-orange-400 text-black font-bold uppercase text-xs tracking-widest hover:bg-orange-300 transition-all rounded-full hover:scale-105 active:scale-95 shadow-lg shadow-orange-500/20"
-          >
-            查看作品
-          </button>
-          <div class="h-[1px] w-12 bg-white/20 hidden md:block transition-all hover:w-16"></div>
-          <a
-            href="https://github.com/Guan-Hua-Chen"
-            target="_blank"
-            class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center opacity-60 hover:opacity-100 hover:scale-110 hover:border-orange-400 hover:text-orange-400 transition-all"
-          >
-            <Github class="w-5 h-5" />
-          </a>
+        <p class="intro">{{ profile.intro }}</p>
+        <div class="actions">
+          <RouterLink class="primary" to="#experience">探索经历 <ArrowDown :size="18" aria-hidden="true" /></RouterLink>
+          <RouterLink to="#works"><CirclePlay :size="19" aria-hidden="true" />项目演示</RouterLink>
         </div>
+        <p class="print-only">{{ profile.github }}</p>
       </div>
-
-      <div
-        class="flex w-full shrink-0 md:flex-1 justify-center items-center relative animate-fade-in-up mt-16 sm:mt-24 md:mt-0 pb-12 md:pb-0 px-4 md:px-0"
-      >
-        <div
-          class="relative w-full max-w-[260px] sm:max-w-[280px] md:max-w-[300px] aspect-[3/4] min-h-[260px]"
-        >
-          <div
-            class="absolute inset-0 bg-gradient-to-tr from-orange-500/20 to-transparent rounded-[30px] -rotate-6 transform scale-105 blur-sm z-0 transition-transform duration-500 hover:rotate-[-8deg]"
-          ></div>
-
-          <!-- 移动端 z 序提高，避免边角装饰压住主肖像 -->
-          <div
-            class="absolute inset-0 rounded-2xl overflow-hidden glass-panel border border-white/10 z-20 md:z-10 transform rotate-3 transition-all duration-500 hover:rotate-1 hover:scale-105 hover:shadow-[0_0_30px_rgba(255,157,92,0.2)]"
-          >
-            <img
-              :src="avatarImg"
-              alt="个人开发者头像"
-              class="w-full h-full object-cover opacity-90 transition-all duration-700 hover:scale-105"
-              width="600"
-              height="800"
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-            />
-          </div>
-
-          <div
-            class="absolute -bottom-6 -left-4 w-28 h-28 sm:-bottom-8 sm:-left-12 sm:w-40 sm:h-40 rounded-2xl overflow-hidden glass-panel border border-white/10 z-10 md:z-20 pointer-events-none md:pointer-events-auto transform -rotate-6 transition-all duration-500 hover:rotate-0 hover:scale-110 shadow-xl"
-          >
-            <img
-              :src="heroCodeImg"
-              alt="Code"
-              class="w-full h-full object-cover opacity-80"
-              width="320"
-              height="320"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-
-          <div
-            class="absolute -top-4 -right-3 w-24 h-24 sm:-top-6 sm:-right-8 sm:w-32 sm:h-32 rounded-full overflow-hidden glass-panel border border-white/10 z-10 md:z-20 pointer-events-none md:pointer-events-auto transform rotate-12 transition-all duration-500 hover:rotate-0 hover:scale-110 shadow-xl"
-          >
-            <img
-              :src="heroHardwareImg"
-              alt="Hardware"
-              class="w-full h-full object-cover opacity-80"
-              width="256"
-              height="256"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-        </div>
+      <div class="portrait" @pointermove="tilt" @pointerleave="resetTilt" @pointercancel="resetTilt">
+        <svg class="plane" viewBox="0 0 208 141" fill="none" aria-hidden="true">
+          <path d="M3 134C42 131 91 82 64 79C39 76 68 153 145 55" stroke="#4f8bdd" stroke-dasharray="5 7" stroke-width="2.4" stroke-linecap="round"/>
+          <g stroke="#2864cb" stroke-linejoin="round" stroke-width="3">
+            <path d="M117 29 199 6 169 73 152 46Z" fill="white"/>
+            <path d="M152 46 145 68 141 40 199 6Z" fill="#7fc9ff"/>
+            <path d="M145 68 159 56 152 46Z" fill="#3675d9"/>
+          </g>
+        </svg>
+        <figure class="photo">
+          <picture>
+            <source media="(max-width: 760px)" :srcset="avatarSmall" />
+            <img :src="avatar" alt="陈冠华的海边插画头像" width="600" height="800" fetchpriority="high" />
+          </picture>
+          <figcaption>
+            Guanhua Chen
+            <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <g stroke="currentColor" stroke-linecap="round" stroke-width="2.6">
+                <path d="M18 3C-2 4 -1 39 21 36C43 34 40 0 18 3Z"/>
+                <path d="M14 13L14 17M24 13L24 17M11 23Q20 34 29 22"/>
+              </g>
+            </svg>
+          </figcaption>
+        </figure>
+        <svg class="rays" viewBox="0 0 62 60" fill="none" aria-hidden="true">
+          <path d="M5 27L14 4M22 36L48 15M30 53L56 50" stroke="#ffad2b" stroke-width="6" stroke-linecap="round" />
+        </svg>
       </div>
-    </div>
-    <div
-      class="absolute bottom-10 right-6 md:right-12 gap-4 opacity-50 hidden sm:flex animate-bounce"
-    >
-      <div class="vertical-text text-[10px] tracking-widest uppercase font-mono">向下滚动</div>
     </div>
   </section>
 </template>
+
+<style scoped>
+section { position: relative; isolation: isolate; overflow: clip; background: #ddf2ff; }
+.coast { position: absolute; inset: 0; z-index: -1; }
+.coast img { width: 100%; height: 100%; object-fit: fill; }
+.hero {
+  display: grid; align-items: center; grid-template-columns: 55% 45%;
+  padding-block: clamp(132px, 10.5vw, 178px) clamp(170px, 14.2vw, 244px);
+}
+.role { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 650; color: var(--blue); }
+.role::before { content: ''; width: 30px; height: 3px; background: currentColor; border-radius: 2px; }
+.role span { font: 600 12px/1.3 Consolas, monospace; text-transform: uppercase; letter-spacing: .11em; }
+h1 { font-size: clamp(44px, 5.2vw, 76px); font-weight: 800; line-height: 1.25; letter-spacing: -.05em; margin: 17px 0 28px; }
+h1 span { position: relative; white-space: nowrap; color: var(--accent); margin-left: .09em; }
+h1 svg { position: absolute; width: 102%; bottom: -.19em; left: 0; color: #58a5ff; }
+.school { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 17px; font-weight: 550; }
+.school span { color: #758eab; }
+.school svg { color: var(--blue); }
+.intro { max-width: 505px; margin-top: 17px; color: #415672; font-size: 17px; line-height: 1.93; text-wrap: pretty; }
+.actions { display: flex; gap: 16px; margin-top: 29px; }
+.actions a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 14px 24px; border: 1px solid #bbd4ef; border-radius: 100px;
+  background: #ffffffc9; font-size: 15px; font-weight: 600;
+  transition: transform .2s, box-shadow .2s;
+}
+.actions a:hover { transform: translateY(-3px); box-shadow: 0 6px 18px #1859b327; }
+.actions .primary { background: var(--accent); color: white; border-color: var(--accent); box-shadow: 0 7px 15px #216bf533; }
+.portrait { width: min(65%, 324px); position: relative; justify-self: center; margin-left: 9%; perspective: 900px; }
+.photo {
+  position: relative; padding: 4% 4% 0; background: white;
+  transform: rotateY(var(--yaw, 0deg)) rotateX(var(--pitch, 0deg)) rotateZ(5deg);
+  transition: transform .38s ease-out;
+  box-shadow: 0 2px 4px #123e6914, 0 12px 25px -9px #123e6930, 5px 24px 53px -10px #123e692b;
+  border-radius: 6px;
+}
+.photo::before {
+  content: ''; position: absolute; top: -5%; left: 29%; height: 11%; width: 42%;
+  transform: rotate(-12deg); background: repeating-linear-gradient(90deg, #ffdc8abf 0 4px, #ffdf93bf 4px 7px);
+  clip-path: polygon(0 0, 100% 0, 98% 14%, 100% 28%, 99% 43%, 100% 66%, 98% 81%, 100% 100%, 0 100%, 2% 86%, 0 70%, 1% 57%, 0 38%, 2% 24%);
+}
+.photo img { width: 100%; height: auto; aspect-ratio: .96; object-fit: cover; object-position: 50% 57%; border-radius: 2px; background: #314569; }
+figcaption {
+  text-align: center; padding: 5% 8% 6% 0;
+  font: italic 600 clamp(19px, 1.7vw, 25px)/1.25 'Segoe Print', 'Comic Sans MS', 'Kaiti SC', cursive;
+  letter-spacing: -.045em;
+}
+figcaption svg { position: absolute; right: 7%; bottom: 4%; width: 10%; transform: rotate(9deg); color: var(--accent); }
+.rays, .plane { position: absolute; pointer-events: none; }
+.rays { right: -22%; top: 1%; width: 17%; }
+.plane { left: -53%; top: 3%; width: 45%; }
+@media (max-width: 1024px) {
+  .intro { font-size: 16px; max-width: 94%; }
+  .plane { left: -43%; width: 35%; top: -8%; }
+  .school { font-size: 15px; }
+}
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; gap: 46px; padding-block: 100px 114px; }
+  .role { font-size: 14px; gap: 8px; }
+  .role span { font-size: 11px; }
+  .role::before { width: 22px; }
+  h1 { font-size: clamp(34px, 10.8vw, 56px); margin: 14px 0 20px; }
+  .school { font-size: clamp(12px, 3.45vw, 16px); gap: 6px; }
+  .school svg { width: 18px; }
+  .intro { max-width: none; font-size: 15px; line-height: 1.85; margin-top: 12px; }
+  .actions { gap: 12px; margin-top: 22px; }
+  .actions a { font-size: 14px; padding: 12px 17px; gap: 7px; }
+  .portrait { width: min(56%, 246px); margin-left: 4%; }
+  figcaption { font-size: 16px; }
+  .plane { left: -42%; top: 12%; }
+  .coast { top: auto; height: 54%; mask-image: linear-gradient(transparent, black 33%); }
+  .coast img { width: max(100%, 670px); max-width: none; position: relative; left: 50%; transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plane { animation: fly 5s ease-in-out infinite; }
+  @keyframes fly { 50% { transform: translate(4px,-6px) rotate(3deg); } }
+}
+</style>

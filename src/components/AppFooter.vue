@@ -1,16 +1,30 @@
 <script setup lang="ts">
-const currentYear = new Date().getFullYear();
+import { ArrowUp, Printer } from 'lucide-vue-next';
+import { profile } from '../data/skills';
+
+function printResume() {
+  window.print();
+}
 </script>
 
 <template>
-  <footer
-    class="min-h-16 py-4 gap-2 md:h-16 md:py-0 md:gap-0 border-t border-white/5 flex flex-col md:flex-row items-center justify-between px-6 md:px-12 text-[10px] font-mono uppercase opacity-30 tracking-widest z-10 relative mt-12 hover:opacity-100 transition-opacity duration-300"
-  >
-    <span>坐标中国，在数字地平线上</span>
-    <span class="group cursor-pointer">
-      &copy; {{ currentYear }}
-      <span class="group-hover:text-orange-400 transition-colors">Hgchen 个人工作室</span>
-    </span>
-    <span class="hidden md:inline cursor-default">无需滚动</span>
+  <footer>
+    <div class="wrap">
+      <span>© {{ new Date().getFullYear() }} {{ profile.name }}</span>
+      <button @click="printResume"><Printer :size="16" aria-hidden="true" />打印简历</button>
+      <RouterLink to="#home">返回顶部 <ArrowUp :size="16" aria-hidden="true" /></RouterLink>
+    </div>
   </footer>
 </template>
+
+<style scoped>
+footer { border-top: 1px solid var(--line); background: var(--paper); }
+.wrap, button, a { display: flex; align-items: center; gap: 6px; }
+.wrap { padding-block: 28px; color: var(--muted); font-size: 14px; }
+button { margin-left: auto; margin-right: 24px; }
+a:hover, button:hover { color: var(--blue); }
+@media (max-width: 400px) {
+  .wrap { font-size: 12px; }
+  button { margin-right: 8px; }
+}
+</style>

@@ -1,25 +1,36 @@
 <script setup lang="ts">
-import { works } from '../../data/works';
-import ExperienceCard from '../ui/ExperienceCard.vue';
+import { project } from '../../data/works';
+import SkillTagList from '../ui/SkillTagList.vue';
+import VirtualListDemo from '../ui/VirtualListDemo.vue';
 </script>
 
 <template>
-  <section id="works" class="py-24 px-6 md:px-12 relative z-10">
-    <div class="max-w-7xl mx-auto">
-      <div class="mb-16 reveal-on-scroll">
-        <h2 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold italic text-orange-200">
-          项目与实习经历
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
-        <ExperienceCard
-          v-for="(item, i) in works"
-          :key="item.title"
-          :experience="item"
-          :index="i"
-        />
-      </div>
+  <section id="works" class="block-section" aria-labelledby="project-title">
+    <div class="wrap">
+      <h2 id="project-title">项目实践 <span lang="en">Project</span></h2>
+      <article class="columns">
+        <div>
+          <p class="role">{{ project.role }} · {{ project.period }}</p>
+          <h3>{{ project.title }}</h3>
+          <p class="summary">{{ project.desc }}</p>
+          <SkillTagList :tags="project.tags" />
+          <dl>
+            <div v-for="[name, detail] in project.notes" :key="name">
+              <dt>{{ name }}</dt>
+              <dd>{{ detail }}</dd>
+            </div>
+          </dl>
+        </div>
+        <VirtualListDemo />
+      </article>
     </div>
   </section>
 </template>
+
+<style scoped>
+.role { color: var(--blue); font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+.summary { margin: 14px 0 18px; }
+dl div { margin-top: 20px; font-size: 15px; line-height: 1.8; }
+dt { font-weight: 600; }
+dd { margin-top: 3px; color: var(--muted); }
+</style>
